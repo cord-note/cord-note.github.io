@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cord changelog</title>
+<meta name="description" content="Every Cord release, newest first: what was added, changed and fixed.">
+<meta property="og:title" content="Cord changelog">
+<meta property="og:description" content="Every Cord release, newest first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cord-note.github.io/changelog/">
+<meta property="og:image" content="https://cord-note.github.io/assets/og-cord.png">
+<script>
+  // Uses the saved choice if there is one, otherwise the device theme, before first paint.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('cord-site-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+      ? saved
+      : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 256x256">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/cord.css">
+<link rel="stylesheet" href="../css/release.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="bar-brand" href="../" aria-label="Cord home">
+    <svg viewBox="0 0 280.33 249.5" fill="currentColor" aria-hidden="true"><path d="M277.34,114.08L219.19,12.12c-4.03-7.07-11.53-11.45-19.67-11.5L82.13,0c-8.14-.04-15.69,4.26-19.79,11.29L3.11,112.63c-4.11,7.03-4.15,15.71-.12,22.79l58.15,101.96c4.03,7.07,11.53,11.45,19.67,11.5l117.38.62c8.14.04,15.69-4.26,19.79-11.29l59.23-101.34c4.11-7.03,4.15-15.71.12-22.79ZM251.27,129.14l-36.8,62.98c-3.79,6.49-13.17,6.46-16.93-.05l-44.98-78c-1.73-3-4.92-4.86-8.38-4.9l-90.04-.9c-7.51-.08-12.14-8.24-8.35-14.72l36.8-62.98c1.76-3.02,5-4.87,8.5-4.85l101.49.54c3.5.02,6.72,1.9,8.45,4.94l50.28,88.16c1.73,3.04,1.71,6.77-.05,9.79Z"/></svg>
+    Cord
+  </a>
+  <div class="bar-center"></div>
+  <nav class="bar-nav" aria-label="Site">
+    <a class="bar-dl" href="../#download">Download</a>
+    <a href="./" aria-current="page">Changelog</a>
+    <a href="../shuttle/">Shuttle</a>
+    <a href="https://github.com/cord-note/cord">GitHub</a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark" hidden>
+      <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+      <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main" class="log">
+  <div class="wrap">
+    <div class="log-head">
+      <h1>Changelog.</h1>
+      <p class="lede">Every release, newest first. Read from <a href="https://github.com/cord-note/cord/blob/main/CHANGELOG.md">CHANGELOG.md</a> in the repo, so it is always current.</p>
+    </div>
+    <ol class="log-list" id="log" aria-live="polite"></ol>
+    <p class="log-status" id="log-status">Loading the changelog…</p>
+    <noscript><p class="log-status">This page needs JavaScript. The same list is in <a href="https://github.com/cord-note/cord/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p></noscript>
+    <p class="log-more">Older releases are on <a href="https://github.com/cord-note/cord/releases">GitHub</a>.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="foot-sign" href="https://github.com/Alexander-288">
+      <svg viewBox="0 0 530.35 353.49" fill="currentColor" aria-hidden="true"><path d="M.81,352.99L143.88,66.83C164.21,26.18,205.76.5,251.22.5h102.08l176.24,352.49H255c-22.31,0-36.81-23.49-26.82-43.44l37.09-74.06h88.02l-58.75-117.5h-58.75l-117.5,234.99H.81Z"/></svg>
+      Designed and built by Aleksander
+    </a>
+    <div class="foot-links">
+      <a href="../">Cord</a>
+      <a href="../shuttle/">Shuttle</a>
+      <a href="https://github.com/cord-note/cord">Source</a>
+      <span>AGPL-3.0</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../js/theme.js"></script>
+<script type="module" src="../js/changelog.js"></script>
+</body>
+</html>

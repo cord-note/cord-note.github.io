@@ -4,17 +4,9 @@ import { runDemo, wireCopy } from './demo.js';
 import { toggleTheme } from './theme.js';
 import { mountOnDemand } from './editor-loader.js';
 
-const THEMES = ['blush', 'catppuccin', 'dracula', 'ember', 'espresso', 'everforest', 'evergreen', 'gruvbox', 'harbour', 'hazard', 'ink', 'kanagawa', 'koi', 'kombu', 'lavender', 'lotus', 'maroon-oak', 'meadow', 'neon-red', 'nord', 'orchid', 'rose-pine', 'solarized', 'spiced-cocoa', 'steel', 'sunset-drive', 'terracotta', 'tidepool', 'tokyo-night', 'trailhead', 'ultraviolet', 'winter-woods'];
-
-const titleCase = (id) => id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
-
 startScene(document.getElementById('scene'));
 wireCopy();
 mountOnDemand(document.getElementById('try-editor'), { base: 'assets/editor/' });
-
-// Theme wall, from each theme's own preview.svg.
-const wall = document.getElementById('theme-wall');
-wall.innerHTML = THEMES.map((id) => `<li><a href="https://github.com/cord-note/cord-themes/tree/main/themes/${id}"><img src="assets/themes/${id}.svg" alt="" width="640" height="262" loading="lazy"><span>${titleCase(id)}</span></a></li>`).join('');
 
 // The window settles into place as the page scrolls.
 const rise = document.getElementById('rise');
@@ -179,6 +171,8 @@ const COMMANDS = [
   ['Jump to', 'Block tags', () => go('#blocks')],
   ['Jump to', 'Quotes', () => go('#quote')],
   ['Jump to', 'Search', () => go('#search')],
+  ['Jump to', 'Tags, tables and boards', () => go('#tables')],
+  ['Jump to', 'Agents', () => go('#agents')],
   ['Jump to', 'Keyboard', () => go('#keyboard')],
   ['Jump to', 'Try the editor', () => go('#try')],
   ['Jump to', 'Themes', () => go('#themes')],
@@ -186,7 +180,8 @@ const COMMANDS = [
   ['Settings', 'Switch light and dark', () => toggleTheme()],
   ['Elsewhere', 'Shuttle, the editor', () => { location.href = 'shuttle/'; }],
   ['Elsewhere', 'Source on GitHub', () => { location.href = 'https://github.com/cord-note/cord'; }],
-  ['Elsewhere', 'Changelog', () => { location.href = 'https://github.com/cord-note/cord/blob/main/CHANGELOG.md'; }],
+  ['Elsewhere', "What's new in 3.0", () => { location.href = 'releases/3.0/'; }],
+  ['Elsewhere', 'Changelog', () => { location.href = 'changelog/'; }],
 ];
 
 function go(hash) {

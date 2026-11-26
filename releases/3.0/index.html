@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cord 3.0: tags that hold data, and agents</title>
+<meta name="description" content="Cord 3.0 adds tags with fields, tables and boards, views inside notes, and a local connection for AI agents. Notes still stay on your computer.">
+<meta property="og:title" content="Cord 3.0">
+<meta property="og:description" content="Tags with fields, tables and boards, views inside notes, and AI agents. Notes still stay on your computer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cord-note.github.io/releases/3.0/">
+<meta property="og:image" content="https://cord-note.github.io/assets/og-cord.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Uses the saved choice if there is one, otherwise the device theme, before first paint.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('cord-site-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+      ? saved
+      : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48 256x256">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/cord.css">
+<link rel="stylesheet" href="../../css/release.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="bar-brand" href="../../" aria-label="Cord home">
+    <svg viewBox="0 0 280.33 249.5" fill="currentColor" aria-hidden="true"><path d="M277.34,114.08L219.19,12.12c-4.03-7.07-11.53-11.45-19.67-11.5L82.13,0c-8.14-.04-15.69,4.26-19.79,11.29L3.11,112.63c-4.11,7.03-4.15,15.71-.12,22.79l58.15,101.96c4.03,7.07,11.53,11.45,19.67,11.5l117.38.62c8.14.04,15.69-4.26,19.79-11.29l59.23-101.34c4.11-7.03,4.15-15.71.12-22.79ZM251.27,129.14l-36.8,62.98c-3.79,6.49-13.17,6.46-16.93-.05l-44.98-78c-1.73-3-4.92-4.86-8.38-4.9l-90.04-.9c-7.51-.08-12.14-8.24-8.35-14.72l36.8-62.98c1.76-3.02,5-4.87,8.5-4.85l101.49.54c3.5.02,6.72,1.9,8.45,4.94l50.28,88.16c1.73,3.04,1.71,6.77-.05,9.79Z"/></svg>
+    Cord
+  </a>
+  <div class="bar-center"></div>
+  <nav class="bar-nav" aria-label="Site">
+    <a class="bar-dl" href="../../#download">Download</a>
+    <a href="../../changelog/">Changelog</a>
+    <a href="../../shuttle/">Shuttle</a>
+    <a href="https://github.com/cord-note/cord">GitHub</a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark" hidden>
+      <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+      <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="rel-hero">
+    <div class="wrap">
+      <p class="rel-kicker mono">Release · v3.0.0 · November 2026</p>
+      <h1>Cord 3.0</h1>
+      <p class="lede">Tags can hold data now, and show it as tables and boards. AI agents can read your notes, and write to them if you let them. Everything still stays on your computer.</p>
+      <div class="lock-actions">
+        <a class="btn btn-primary btn-lg" href="../../#download">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M2.5 14h11"/></svg>
+          Download 3.0
+        </a>
+        <a class="btn btn-lg" href="../../changelog/#v3.0.0">Full changelog</a>
+      </div>
+      <ul class="rel-toc" aria-label="In this release">
+        <li><a href="#fields">Tags with fields</a></li>
+        <li><a href="#views">Tables and boards</a></li>
+        <li><a href="#embed">Views inside notes</a></li>
+        <li><a href="#agents">Agents</a></li>
+        <li><a href="#core">One process</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#upgrade">Upgrading</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" id="fields">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <p class="rel-num mono">01</p>
+        <h2>Tags that hold data.</h2>
+        <p class="lede">Give a tag fields: text, number, checkbox, select, multi-select or date. Tag a note and its fields appear under the title. Everything with the tag becomes a row.</p>
+        <p class="aside">A single block can carry a tag too, so one paragraph in a long page can be a row of its own.</p>
+      </div>
+      <div class="demo" data-demo="fields" role="img" aria-label="Animation: a note tagged book gets an author, a status and a rating. The note then appears as a row in the book table.">
+        <div class="pane">
+          <p class="pane-title">Piranesi</p>
+          <span class="tagchip"><i></i>book</span>
+          <dl class="props">
+            <div><dt>Author</dt><dd><span data-author>Susanna Clarke</span><span class="caret" data-caret hidden></span></dd></div>
+            <div><dt>Status</dt><dd><span class="opt opt-green" data-status>Finished</span></dd></div>
+            <div><dt>Rating</dt><dd data-rating>5</dd></div>
+          </dl>
+        </div>
+        <div class="pane pane-table">
+          <p class="pane-label">#book</p>
+          <table class="rows">
+            <thead><tr><th>Title</th><th>Author</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr data-row class="is-new"><td>Piranesi</td><td data-row-author>Susanna Clarke</td><td><span class="opt opt-green" data-row-status>Finished</span></td></tr>
+              <tr><td>The Left Hand of Darkness</td><td>Ursula K. Le Guin</td><td><span class="opt opt-amber">Reading</span></td></tr>
+              <tr><td>Project Hail Mary</td><td>Andy Weir</td><td><span class="opt opt-grey">Want to read</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="wrap rel-shot rel-shot-narrow">
+      <figure class="window">
+        <img class="only-dark" src="../../assets/releases/3.0/fields-dark.png" width="1552" height="468" alt="A note called Piranesi, tagged book, with its author, status and rating under the title." loading="lazy">
+        <img class="only-light" src="../../assets/releases/3.0/fields-light.png" width="1552" height="468" alt="The same note in the light colour mode." loading="lazy">
+        <figcaption>The fields sit under the title, and the note stays a note.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="feature" id="views">
+    <div class="wrap">
+      <div class="feature-copy rel-head">
+        <p class="rel-num mono">02</p>
+        <h2>Tables and boards.</h2>
+        <p class="lede">Open a tag to see everything in it as a table or as a board grouped by any select field. Filters and sorting are saved with the view.</p>
+      </div>
+      <div class="rel-pair">
+        <figure class="window">
+          <img class="only-dark" src="../../assets/releases/3.0/table-dark.png" width="2082" height="717" alt="The book tag as a table with title, author, status and rating columns." loading="lazy">
+          <img class="only-light" src="../../assets/releases/3.0/table-light.png" width="2082" height="717" alt="The book table in the light colour mode." loading="lazy">
+          <figcaption>Reading list: one tag, four books, three fields.</figcaption>
+        </figure>
+        <figure class="window">
+          <img class="only-dark" src="../../assets/releases/3.0/board-dark.png" width="1552" height="721" alt="The task tag as a board with To do, Doing and Done columns." loading="lazy">
+          <img class="only-light" src="../../assets/releases/3.0/board-light.png" width="1552" height="721" alt="The task board in the light colour mode." loading="lazy">
+          <figcaption>Tasks are single blocks inside a project page, grouped by status.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="embed">
+    <div class="wrap">
+      <div class="feature-copy rel-head">
+        <p class="rel-num mono">03</p>
+        <h2>Views inside notes.</h2>
+        <p class="lede">Put a tag's table or board inside any note. It is live: change a status in the board and the task changes wherever it lives.</p>
+      </div>
+      <figure class="window rel-shot">
+        <img class="only-dark" src="../../assets/releases/3.0/embed-dark.png" width="2184" height="791" alt="A weekly review note with a board of tasks inside it." loading="lazy">
+        <img class="only-light" src="../../assets/releases/3.0/embed-light.png" width="2184" height="791" alt="The weekly review note in the light colour mode." loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="feature" id="agents">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <p class="rel-num mono">04</p>
+        <h2>Let an agent read your notes.</h2>
+        <p class="lede">Claude Desktop, Claude Code and other MCP clients can search and read the vaults you pick. Turn on editing and they can create notes, add text, tag and set fields.</p>
+        <p class="aside">Agents reach Cord only while it is open and unlocked, over a connection that stays on your computer. Every call shows up in the Agents tab, and edits appear live in open notes. Setup is in <a href="https://github.com/cord-note/cord-mcp">cord-mcp</a>.</p>
+      </div>
+      <div class="demo" data-demo="agents" role="img" aria-label="Animation: an agent searches for Harbor, reads the Harbor Coffee rebrand note, and creates a call prep note. Each call appears in the activity list, and the new note fills in.">
+        <div class="pane">
+          <p class="pane-label">Activity</p>
+          <ul class="activity" data-activity>
+            <li data-step="0"><i class="eye"></i>Agent searched for <b>“Harbor”</b></li>
+            <li data-step="1"><i class="eye"></i>Agent read <u>Harbor Coffee rebrand</u></li>
+            <li data-step="2"><i class="pen"></i>Agent created <u>Harbor Coffee call prep</u></li>
+          </ul>
+        </div>
+        <div class="pane pane-b">
+          <p class="pane-title">Harbor Coffee call prep</p>
+          <span class="tagchip tag-meeting"><i></i>meeting</span>
+          <p class="pane-text">Open questions for Lena and Tom:</p>
+          <ul class="pane-list" data-lines>
+            <li>Which shop gets the new signage first?</li>
+            <li>Do the cups need a second colour?</li>
+            <li>Who signs off on the menu board?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="wrap rel-pair rel-pair-agents">
+      <figure class="window">
+        <img class="only-dark" src="../../assets/releases/3.0/access-dark.png" width="1209" height="931" alt="Agent settings: allow agents, allow editing, the vaults agents can see and the tools they can use." loading="lazy">
+        <img class="only-light" src="../../assets/releases/3.0/access-light.png" width="1209" height="931" alt="Agent settings in the light colour mode." loading="lazy">
+        <figcaption>You choose the vaults, and whether agents can edit at all.</figcaption>
+      </figure>
+      <figure class="window">
+        <img class="only-dark" src="../../assets/releases/3.0/agents-dark.svg" width="880" height="280" alt="An agent calls Cord over a local connection with a token, and each call is listed in the Agents tab." loading="lazy">
+        <img class="only-light" src="../../assets/releases/3.0/agents-light.svg" width="880" height="280" alt="" loading="lazy">
+        <figcaption>The connection never leaves your computer.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="feature" id="core">
+    <div class="wrap">
+      <div class="feature-copy rel-head">
+        <p class="rel-num mono">05</p>
+        <h2>One process, ready for sync.</h2>
+        <p class="lede">The core that used to run as a separate background process now runs inside the app, rewritten in Rust. Notes are stored in a new format built for sync between devices. Sync itself comes in a later release.</p>
+      </div>
+      <figure class="rel-svg">
+        <img class="only-dark" src="../../assets/releases/3.0/one-process-dark.svg" width="880" height="240" alt="Cord 2.x ran its core as a separate process. In 3.0 the core runs inside the app." loading="lazy">
+        <img class="only-light" src="../../assets/releases/3.0/one-process-light.svg" width="880" height="240" alt="" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="feature" id="themes">
+    <div class="wrap">
+      <div class="feature-copy rel-head">
+        <p class="rel-num mono">06</p>
+        <h2>Make it yours.</h2>
+        <p class="lede">Cord follows your light or dark setting, and a theme changes the rest. A theme can bring its own lock-screen scenes, and you pick which scenes the lock screen uses.</p>
+      </div>
+      <ul class="rel-themes">
+        <li><img src="../../assets/releases/3.0/theme-catppuccin.png" width="2091" height="724" alt="Cord with the Catppuccin theme, dark." loading="lazy"><span>Catppuccin</span></li>
+        <li><img src="../../assets/releases/3.0/theme-rose-pine.png" width="2091" height="724" alt="Cord with the Rosé Pine theme, light." loading="lazy"><span>Rosé Pine</span></li>
+        <li><img src="../../assets/releases/3.0/theme-gruvbox.png" width="2091" height="724" alt="Cord with the Gruvbox theme, dark." loading="lazy"><span>Gruvbox</span></li>
+        <li><img src="../../assets/releases/3.0/theme-nord.png" width="2091" height="724" alt="Cord with the Nord theme, light." loading="lazy"><span>Nord</span></li>
+      </ul>
+      <p class="theme-all">And 28 more in <a href="https://github.com/cord-note/cord-themes">cord-themes</a>, each in light and dark.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="upgrade">
+    <div class="wrap">
+      <div class="feature-copy rel-head">
+        <p class="rel-num mono">07</p>
+        <h2>Upgrading from 2.x.</h2>
+        <p class="lede">On first start, 3.0 copies your notes, tags, attachments and settings into the new format. The 2.x database is never changed, and a copy that is stopped halfway starts over cleanly.</p>
+      </div>
+      <figure class="rel-svg">
+        <img class="only-dark" src="../../assets/releases/3.0/upgrade-dark.svg" width="880" height="240" alt="Cord 2.x data is copied once into the new format, and the original is left as it was." loading="lazy">
+        <img class="only-light" src="../../assets/releases/3.0/upgrade-light.svg" width="880" height="240" alt="" loading="lazy">
+      </figure>
+      <dl class="spec-list rel-notes">
+        <div><dt>Back up first</dt><dd>It is still a good idea: <code>~/.cord</code> on Windows and macOS, <code>~/.local/share/cord</code> on Linux.</dd></div>
+        <div><dt>Going back</dt><dd>2.x shows your notes as they were before the upgrade. Anything written in 3.0 does not carry back.</dd></div>
+        <div><dt>Updates</dt><dd>The AppImage offers 3.0 as an update. Installers from the download list work the same as before.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="download rel-cta">
+    <div class="wrap">
+      <div class="download-head">
+        <h2>Get Cord 3.0.</h2>
+        <p class="mono download-version"><span data-version>v3.0.0</span></p>
+      </div>
+      <div class="lock-actions">
+        <a class="btn btn-primary btn-lg" href="../../#download">All downloads</a>
+        <a class="btn btn-lg" href="https://github.com/cord-note/cord/releases/tag/v3.0.0">Release on GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="foot-sign" href="https://github.com/Alexander-288">
+      <svg viewBox="0 0 530.35 353.49" fill="currentColor" aria-hidden="true"><path d="M.81,352.99L143.88,66.83C164.21,26.18,205.76.5,251.22.5h102.08l176.24,352.49H255c-22.31,0-36.81-23.49-26.82-43.44l37.09-74.06h88.02l-58.75-117.5h-58.75l-117.5,234.99H.81Z"/></svg>
+      Designed and built by Aleksander
+    </a>
+    <div class="foot-links">
+      <a href="../../">Cord</a>
+      <a href="../../shuttle/">Shuttle</a>
+      <a href="../../changelog/">Changelog</a>
+      <a href="https://github.com/cord-note/cord">Source</a>
+      <span>AGPL-3.0</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../../js/theme.js"></script>
+<script type="module" src="../../js/release.js"></script>
+</body>
+</html>

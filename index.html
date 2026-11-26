@@ -27,6 +27,7 @@
 <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/cord.css">
+<link rel="stylesheet" href="css/release.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +46,7 @@
   </div>
   <nav class="bar-nav" aria-label="Site">
     <a class="bar-dl" href="#download">Download</a>
+    <a href="changelog/">Changelog</a>
     <a href="shuttle/">Shuttle</a>
     <a href="https://github.com/cord-note/cord">GitHub</a>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark" hidden>
@@ -58,6 +60,7 @@
   <section class="lock">
     <div class="lock-art" aria-hidden="true"><canvas id="scene" class="scene"></canvas></div>
     <div class="wrap lock-form">
+      <a class="news" href="releases/3.0/"><span class="mono">3.0</span> Tags with fields, tables and boards, and agents <span aria-hidden="true">→</span></a>
       <h1>Linked notes that stay on your computer.</h1>
       <p class="lede">Type <code>[[</code> to link any note. No online account, no cloud.</p>
       <div class="lock-actions">
@@ -67,13 +70,13 @@
         </a>
         <a class="btn btn-lg" href="#download">All systems</a>
       </div>
-      <p class="lock-meta"><span class="mono" id="hero-meta">v2.4.1 · Windows, macOS, Linux</span><br>Free and open source. <a href="#unsigned">Not code-signed yet</a>, so your system will warn you once.</p>
+      <p class="lock-meta"><span class="mono" id="hero-meta">v3.0.0 · Windows, macOS, Linux</span><br>Free and open source. <a href="#unsigned">Not code-signed yet</a>, so your system will warn you once.</p>
     </div>
   </section>
 
   <div class="wrap rise-wrap">
     <figure class="window" id="rise">
-      <img class="only-dark" src="assets/shots/note-dark.webp" width="2480" height="1560" alt="The Cord window: a list of notes on the left, and a note on signal detection theory with tags, formulas and a backlinks bar." fetchpriority="high">
+      <img class="only-dark" src="assets/shots/note-dark.webp" width="2480" height="1560" alt="The Cord window: a list of notes on the left, some tagged book, and a trip-planning note with a checklist." fetchpriority="high">
       <img class="only-light" src="assets/shots/note-light.webp" width="2480" height="1560" alt="The same Cord window in the light colour mode." loading="lazy">
     </figure>
   </div>
@@ -171,6 +174,34 @@
     </div>
   </section>
 
+  <section class="feature" id="tables">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <h2>Tags that hold data.</h2>
+        <p class="lede">A tag can carry fields: text, number, checkbox, select, multi-select and date. Open the tag and everything in it is a table or a board. Put that view inside any note.</p>
+        <p class="aside">New in 3.0, along with agents. <a href="releases/3.0/">See what's new</a>.</p>
+      </div>
+      <figure class="window">
+        <img class="only-dark" src="assets/releases/3.0/board-dark.png" width="1552" height="721" alt="A tag called task shown as a board with To do, Doing and Done columns." loading="lazy">
+        <img class="only-light" src="assets/releases/3.0/board-light.png" width="1552" height="721" alt="The task board in the light colour mode." loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="feature feature-flip" id="agents">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <h2>Agents, on your terms.</h2>
+        <p class="lede">Claude and other MCP clients can search and read the vaults you pick, and edit them only if you allow it. Every call is listed in the Agents tab.</p>
+        <p class="aside">The connection stays on your computer and works only while Cord is unlocked. Setup is in <a href="https://github.com/cord-note/cord-mcp">cord-mcp</a>.</p>
+      </div>
+      <figure class="window window-small">
+        <img class="only-dark" src="assets/releases/3.0/activity-dark.png" width="764" height="482" alt="The Agents activity list: an agent searched, read a note and created a note." loading="lazy">
+        <img class="only-light" src="assets/releases/3.0/activity-light.png" width="764" height="482" alt="The Agents activity list in the light colour mode." loading="lazy">
+      </figure>
+    </div>
+  </section>
+
   <section class="feature keyboard" id="keyboard">
     <div class="wrap feature-grid">
       <div class="feature-copy">
@@ -178,8 +209,8 @@
         <p class="lede">A command palette reaches the rest of the app, and every shortcut can be rebound. This page has one too: press <kbd>Ctrl K</kbd>.</p>
       </div>
       <figure class="window window-small">
-        <img class="only-dark" src="assets/shots/palette-crop-dark.webp" width="836" height="742" alt="The Cord command palette open over a note, listing commands such as New Note and Toggle Trash with their shortcuts." loading="lazy">
-        <img class="only-light" src="assets/shots/palette-crop-light.webp" width="836" height="742" alt="The command palette in the light colour mode." loading="lazy">
+        <img class="only-dark" src="assets/shots/palette-crop-dark.webp" width="904" height="800" alt="The Cord command palette open over a note, listing commands such as New Note and Toggle Trash with their shortcuts." loading="lazy">
+        <img class="only-light" src="assets/shots/palette-crop-light.webp" width="904" height="800" alt="The command palette in the light colour mode." loading="lazy">
       </figure>
     </div>
   </section>
@@ -225,15 +256,16 @@
 
   <section class="themes" id="themes">
     <div class="wrap themes-head">
-      <h2>32 more themes, each light and dark.</h2>
-      <p class="lede">Mono is the default. The rest live in <a href="https://github.com/cord-note/cord-themes">cord-themes</a>. Import a folder, a zip or a Git repo, or write your own in CSS.</p>
+      <h2>Make it yours.</h2>
+      <p class="lede">Cord follows your light or dark setting, and a theme changes the rest. Import a folder, a zip or a Git repo, or write your own in CSS.</p>
     </div>
-    <div class="wrap themes-shots">
-      <figure class="window"><img src="assets/shots/theme-catppuccin.webp" width="2480" height="1560" alt="Cord with the Catppuccin theme in dark mode." loading="lazy"><figcaption>Catppuccin</figcaption></figure>
-      <figure class="window"><img src="assets/shots/theme-gruvbox.webp" width="2480" height="1560" alt="Cord with the Gruvbox theme in light mode." loading="lazy"><figcaption>Gruvbox, light</figcaption></figure>
-    </div>
-    <ul class="theme-wall" id="theme-wall" aria-label="Themes"></ul>
-    <p class="wrap theme-all"><a href="https://github.com/cord-note/cord-themes">See all 32 on GitHub</a></p>
+    <ul class="wrap rel-themes">
+      <li><img src="assets/releases/3.0/theme-catppuccin.png" width="2091" height="724" alt="Cord with the Catppuccin theme, dark." loading="lazy"><span>Catppuccin</span></li>
+      <li><img src="assets/releases/3.0/theme-rose-pine.png" width="2091" height="724" alt="Cord with the Rosé Pine theme, light." loading="lazy"><span>Rosé Pine</span></li>
+      <li><img src="assets/releases/3.0/theme-gruvbox.png" width="2091" height="724" alt="Cord with the Gruvbox theme, dark." loading="lazy"><span>Gruvbox</span></li>
+      <li><img src="assets/releases/3.0/theme-nord.png" width="2091" height="724" alt="Cord with the Nord theme, light." loading="lazy"><span>Nord</span></li>
+    </ul>
+    <p class="wrap theme-all">And 28 more in <a href="https://github.com/cord-note/cord-themes">cord-themes</a>, each in light and dark.</p>
   </section>
 
   <section class="spec" id="details">
@@ -242,11 +274,12 @@
       <dl class="spec-list">
         <div><dt>Storage</dt><dd>Your notes live in a SQLite database in your user folder: <code>~/.cord</code> on Windows and macOS, <code>~/.local/share/cord</code> on Linux.</dd></div>
         <div><dt>Network</dt><dd>Works offline. No online account and no telemetry. Cord checks GitHub for updates.</dd></div>
-        <div><dt>Sync</dt><dd>None yet. Your notes stay on the one computer.</dd></div>
+        <div><dt>Sync</dt><dd>None yet. Your notes stay on the one computer. Since 3.0 they are stored in a format built for sync, which comes later.</dd></div>
+        <div><dt>Agents</dt><dd>Off until you turn them on. MCP clients connect over <code>127.0.0.1</code> with a token, only while Cord is unlocked, and see only the vaults you pick.</dd></div>
         <div><dt>Lock screen</dt><dd>Local accounts on your computer, unlocked with a PIN. The PIN keeps other people out of Cord. It does not encrypt your files.</dd></div>
         <div><dt>Structure</dt><dd>Vaults keep separate work apart. Tags cut across the notes in a vault. Links connect any two notes.</dd></div>
         <div><dt>Writing</dt><dd>Maths, tables, code highlighting, task lists, toggles, images and embeds. The editor is <a href="shuttle/">Shuttle</a>.</dd></div>
-        <div><dt>Source</dt><dd><a href="https://github.com/cord-note/cord">cord-note/cord</a> under AGPL-3.0. Built with Tauri, Bun, React and SQLite.</dd></div>
+        <div><dt>Source</dt><dd><a href="https://github.com/cord-note/cord">cord-note/cord</a> under AGPL-3.0. Built with Tauri, Rust, React and SQLite.</dd></div>
       </dl>
     </div>
   </section>
@@ -255,49 +288,49 @@
     <div class="wrap">
       <div class="download-head">
         <h2>Download Cord.</h2>
-        <p class="mono download-version"><span data-version>v2.4.1</span></p>
+        <p class="mono download-version"><span data-version>v3.0.0</span></p>
       </div>
       <ul class="dl-list">
         <li data-os="windows">
           <span class="dl-os">Windows</span>
           <span class="dl-detail">10 and 11, 64-bit</span>
-          <span class="dl-file mono" data-file="windows">Cord_2.4.1_x64-setup.exe</span>
-          <span class="dl-size mono" data-size="windows">35 MB</span>
+          <span class="dl-file mono" data-file="windows">Cord_3.0.0_x64-setup.exe</span>
+          <span class="dl-size mono" data-size="windows">6 MB</span>
           <a class="btn" data-platform="windows" href="https://github.com/cord-note/cord/releases/latest">Download</a>
         </li>
         <li data-os="macos">
           <span class="dl-os">macOS</span>
           <span class="dl-detail">Apple Silicon</span>
-          <span class="dl-file mono" data-file="macos">Cord_2.4.1_aarch64.dmg</span>
-          <span class="dl-size mono" data-size="macos">31 MB</span>
+          <span class="dl-file mono" data-file="macos">Cord_3.0.0_aarch64.dmg</span>
+          <span class="dl-size mono" data-size="macos">8 MB</span>
           <a class="btn" data-platform="macos" href="https://github.com/cord-note/cord/releases/latest">Download</a>
         </li>
         <li data-os="linux">
           <span class="dl-os">Debian, Ubuntu</span>
           <span class="dl-detail">x86-64</span>
-          <span class="dl-file mono" data-file="deb">Cord_2.4.1_amd64.deb</span>
-          <span class="dl-size mono" data-size="deb">43 MB</span>
+          <span class="dl-file mono" data-file="deb">Cord_3.0.0_amd64.deb</span>
+          <span class="dl-size mono" data-size="deb">9 MB</span>
           <a class="btn" data-platform="deb" href="https://github.com/cord-note/cord/releases/latest">Download</a>
         </li>
         <li data-os="linux">
           <span class="dl-os">Fedora</span>
           <span class="dl-detail">x86-64</span>
-          <span class="dl-file mono" data-file="rpm">Cord-2.4.1-1.x86_64.rpm</span>
-          <span class="dl-size mono" data-size="rpm">43 MB</span>
+          <span class="dl-file mono" data-file="rpm">Cord-3.0.0-1.x86_64.rpm</span>
+          <span class="dl-size mono" data-size="rpm">9 MB</span>
           <a class="btn" data-platform="rpm" href="https://github.com/cord-note/cord/releases/latest">Download</a>
         </li>
         <li data-os="linux">
           <span class="dl-os">Arch</span>
           <span class="dl-detail">x86-64, install with <code>pacman -U</code></span>
-          <span class="dl-file mono" data-file="arch">cord-bin-2.4.1-1-x86_64.pkg.tar.zst</span>
-          <span class="dl-size mono" data-size="arch">41 MB</span>
+          <span class="dl-file mono" data-file="arch">cord-bin-3.0.0-1-x86_64.pkg.tar.zst</span>
+          <span class="dl-size mono" data-size="arch"></span>
           <a class="btn" data-platform="arch" href="https://github.com/cord-note/cord/releases/latest">Download</a>
         </li>
         <li data-os="linux">
           <span class="dl-os">Any Linux</span>
           <span class="dl-detail">x86-64, updates itself</span>
-          <span class="dl-file mono" data-file="appimage">Cord_2.4.1_amd64.AppImage</span>
-          <span class="dl-size mono" data-size="appimage">120 MB</span>
+          <span class="dl-file mono" data-file="appimage">Cord_3.0.0_amd64.AppImage</span>
+          <span class="dl-size mono" data-size="appimage">87 MB</span>
           <a class="btn" data-platform="appimage" href="https://github.com/cord-note/cord/releases/latest">Download</a>
         </li>
       </ul>
@@ -323,7 +356,7 @@
     <div class="foot-links">
       <a href="shuttle/">Shuttle</a>
       <a href="https://github.com/cord-note/cord">Source</a>
-      <a href="https://github.com/cord-note/cord/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="changelog/">Changelog</a>
       <a href="https://github.com/cord-note/cord-themes">Themes</a>
       <span>AGPL-3.0</span>
     </div>
