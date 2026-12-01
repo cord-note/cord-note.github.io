@@ -176,7 +176,7 @@ const COMMANDS = [
   ['Jump to', 'Keyboard', () => go('#keyboard')],
   ['Jump to', 'Try the editor', () => go('#try')],
   ['Jump to', 'Themes', () => go('#themes')],
-  ['Jump to', 'The details', () => go('#details')],
+  ['Jump to', 'Details', () => go('#details')],
   ['Settings', 'Switch light and dark', () => toggleTheme()],
   ['Elsewhere', 'Shuttle, the editor', () => { location.href = 'shuttle/'; }],
   ['Elsewhere', 'Source on GitHub', () => { location.href = 'https://github.com/cord-note/cord'; }],
